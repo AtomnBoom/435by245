@@ -1,0 +1,1 @@
+window.AEGIS_DIALOGS_READY = true;

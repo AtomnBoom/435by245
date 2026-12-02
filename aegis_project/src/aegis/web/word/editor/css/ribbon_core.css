@@ -1,0 +1,238 @@
+/* ==========================================================================
+   WORD/CSS/RIBBON_CORE.CSS — ЛЕНТА WORD / ONLYOFFICE, SPLIT-КНОПКИ И ГАЛЕРЕИ
+   ========================================================================== */
+
+.word-ribbon-shell {
+    position: relative;
+    flex-shrink: 0;
+    background: #131317;
+    border-bottom: 1px solid #24242A;
+    z-index: 300;
+    user-select: none;
+}
+
+.word-ribbon-tabs-bar {
+    height: 36px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #101013;
+    border-bottom: 1px solid #1E1E24;
+    gap: 10px;
+}
+
+.word-ribbon-tabs-list { display: flex; align-items: center; gap: 2px; height: 100%; }
+
+.ribbon-tab-btn {
+    height: 100%;
+    padding: 0 11px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #A1A1AA;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ribbon-tab-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
+.ribbon-tab-btn.active { color: #FFFFFF; border-bottom-color: #8B5CF6; font-weight: 600; }
+
+/* Контекстные вкладки (Таблица / Объект) */
+.ribbon-tab-btn.ribbon-ctx-tab {
+    color: #E879F9;
+    background: rgba(192, 132, 252, 0.08);
+    border-top: 2px solid #C084FC;
+}
+.ribbon-tab-btn.ribbon-ctx-tab.active {
+    color: #FFFFFF;
+    background: rgba(139, 92, 246, 0.22);
+    border-bottom-color: #E879F9;
+}
+
+.ribbon-tell-me-box { position: relative; margin-left: 8px; }
+.ribbon-tell-me-box input { width: 185px; height: 24px; background: #18181D; border: 1px solid #2A2A32; border-radius: 6px; color: #E4E4E7; font-size: 11.5px; padding: 0 9px; outline: none; transition: width 0.18s; }
+.ribbon-tell-me-box input:focus { width: 235px; border-color: #8B5CF6; }
+
+.ribbon-tell-me-dropdown { position: absolute; top: 28px; left: 0; width: 270px; max-height: 240px; overflow-y: auto; background: #18181C; border: 1px solid #32323C; border-radius: 10px; padding: 5px; box-shadow: 0 14px 36px rgba(0,0,0,0.85); z-index: 600; }
+.tell-me-item { padding: 6px 9px; border-radius: 6px; font-size: 12px; color: #E4E4E7; cursor: pointer; display: flex; justify-content: space-between; }
+.tell-me-item:hover { background: #27272E; color: #FFFFFF; }
+.tell-me-item span:last-child { font-size: 10px; color: #71717A; }
+
+.word-ribbon-pin-zone { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.ribbon-pin-hint { font-size: 11px; color: #71717A; }
+.ribbon-pin-btn { width: 26px; height: 26px; border-radius: 6px; background: #18181B; border: 1px solid #27272A; color: #A1A1AA; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ribbon-pin-btn.active { color: #C084FC; border-color: #8B5CF6; background: rgba(139, 92, 246, 0.14); }
+
+.word-ribbon-panels-host {
+    height: 104px;
+    padding: 5px 14px 5px;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #141418;
+}
+
+.word-ribbon-shell.is-unpinned .word-ribbon-panels-host { position: absolute; left: 0; right: 0; top: 36px; display: none; box-shadow: 0 18px 40px rgba(0,0,0,0.85); border-bottom: 1px solid #32323B; }
+.word-ribbon-shell.is-unpinned.is-hover-open .word-ribbon-panels-host { display: flex; }
+.word-ribbon-hover-buffer { display: none; position: absolute; left: 0; right: 0; top: 134px; height: 32px; background: transparent; }
+.word-ribbon-shell.is-unpinned.is-hover-open .word-ribbon-hover-buffer { display: block; }
+
+.ribbon-group { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 2px 8px 2px 5px; border-right: 1px solid #24242B; flex-shrink: 0; }
+.ribbon-group:last-child { border-right: none; }
+.ribbon-group.group-styles-flex { flex: 1 1 auto; min-width: 220px; }
+.ribbon-group-controls { display: flex; align-items: center; gap: 4px; min-height: 64px; }
+.ribbon-group-footer { display: flex; align-items: center; justify-content: center; position: relative; margin-top: 2px; }
+.ribbon-group-label { font-size: 10px; color: #71717A; }
+
+.ribbon-dialog-launcher { position: absolute; right: -9px; bottom: 0; width: 15px; height: 15px; background: transparent; border: none; border-radius: 3px; color: #71717A; font-size: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ribbon-dialog-launcher:hover { background: #27272E; color: #C084FC; }
+
+.rb-stack-3 { display: flex; flex-direction: column; justify-content: space-between; height: 64px; gap: 1px; }
+.rb-stack-3 .rb-btn { height: 20px; padding: 0 6px; font-size: 11px; }
+.rb-stack-2 { display: flex; flex-direction: column; justify-content: center; height: 64px; gap: 3px; }
+
+.rb-btn { height: 26px; padding: 0 7px; border-radius: 5px; background: transparent; border: 1px solid transparent; color: #D4D4D8; font-size: 11.5px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.rb-btn:hover:not(:disabled) { background: #23232A; border-color: #32323C; color: #FFFFFF; }
+.rb-btn:disabled, .rb-btn.is-locked { opacity: 0.35; pointer-events: none; }
+.rb-btn.is-toggled { background: rgba(139, 92, 246, 0.22); border-color: rgba(139, 92, 246, 0.55); color: #FFFFFF; }
+.rb-btn-tall { height: 62px; flex-direction: column; justify-content: center; padding: 4px 8px; gap: 4px; font-size: 11px; }
+
+.rb-btn svg, .rb-btn-tall svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.rb-btn-tall svg { width: 20px; height: 20px; }
+
+.rb-select, .rb-num-input { height: 25px; background: #1B1B20; border: 1px solid #2A2A32; border-radius: 5px; color: #FFF; font-size: 11.5px; padding: 0 5px; outline: none; }
+.rb-num-input { width: 54px; }
+/* ==========================================================================
+   WORD/CSS/RIBBON_CORE.CSS — SPLIT-КНОПКИ, ПАЛИТРЫ ЦВЕТОВ И ШРИФТОВЫЙ КОМБОБОКС
+   ========================================================================== */
+
+.rb-split-wrap {
+    display: inline-flex;
+    align-items: stretch;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    transition: border-color 0.14s, background 0.14s;
+}
+.rb-split-wrap:hover { border-color: #32323C; background: #1C1C22; }
+.rb-split-wrap .rb-btn { border: none; border-radius: 5px 0 0 5px; }
+
+.rb-split-arrow {
+    background: transparent;
+    border: none;
+    border-left: 1px solid transparent;
+    color: #A1A1AA;
+    font-size: 9px;
+    padding: 0 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 5px 5px 0;
+}
+.rb-split-wrap:hover .rb-split-arrow { border-left-color: #2E2E36; color: #FFFFFF; }
+.rb-split-arrow:hover { background: #2B2B34; color: #C084FC; }
+
+.rb-split-tall {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    overflow: hidden;
+}
+.rb-split-tall:hover { border-color: #32323C; background: #1C1C22; }
+
+.rb-split-tall-main {
+    flex: 1;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #D4D4D8;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 8px 0;
+    cursor: pointer;
+}
+.rb-split-tall-main:hover { color: #FFFFFF; }
+.rb-split-tall-main svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+.rb-split-tall-sub {
+    width: 100%;
+    height: 15px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid transparent;
+    color: #A1A1AA;
+    font-size: 9px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rb-split-tall:hover .rb-split-tall-sub { border-top-color: #2E2E36; }
+.rb-split-tall-sub:hover { background: #2B2B34; color: #C084FC; }
+
+.rb-dropdown-menu {
+    position: fixed;
+    min-width: 215px;
+    max-width: 290px;
+    background: #18181D;
+    border: 1px solid #32323C;
+    border-radius: 10px;
+    padding: 5px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.rb-dropdown-item { padding: 6px 10px; border-radius: 6px; font-size: 12px; color: #E4E4E7; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rb-dropdown-item:hover { background: #272730; color: #FFFFFF; }
+.rb-dropdown-sep { height: 1px; background: #27272E; margin: 4px 6px; }
+
+/* Split-кнопки цвета и палитра темы (ONLYOFFICE ThemeColorPalette) */
+.rb-color-split { display: inline-flex; align-items: stretch; height: 26px; border-radius: 5px; border: 1px solid transparent; overflow: hidden; }
+.rb-color-split:hover { border-color: #32323C; background: #1C1C22; }
+.rb-color-main { padding: 0 6px; background: transparent; border: none; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; line-height: 1; }
+.rb-color-main svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+.rb-color-bar { width: 14px; height: 3px; margin-top: 2px; border-radius: 1px; }
+.rb-color-arrow { padding: 0 4px; background: transparent; border: none; border-left: 1px solid transparent; color: #A1A1AA; font-size: 9px; cursor: pointer; }
+.rb-color-split:hover .rb-color-arrow { border-left-color: #2E2E36; color: #FFFFFF; }
+
+.rb-color-popover { position: fixed; width: 244px; background: #18181D; border: 1px solid #32323C; border-radius: 10px; padding: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9); z-index: 1600; display: flex; flex-direction: column; gap: 7px; }
+.rb-palette-title { font-size: 10.5px; color: #A1A1AA; font-weight: 600; }
+.rb-palette-grid-10 { display: grid; grid-template-columns: repeat(10, 18px); gap: 3px; }
+.rb-swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
+.rb-swatch:hover { transform: scale(1.18); border-color: #FFFFFF; z-index: 2; }
+
+/* Шрифтовой комбобокс и галерея стилей */
+.rb-font-combo { position: relative; display: inline-flex; align-items: stretch; height: 25px; width: 118px; background: #1B1B20; border: 1px solid #2A2A32; border-radius: 5px; overflow: hidden; }
+.rb-font-combo:focus-within, .rb-font-combo:hover { border-color: #8B5CF6; }
+.rb-font-input { width: 100%; min-width: 0; background: transparent; border: none; color: #FFFFFF; font-size: 11.5px; padding: 0 6px; outline: none; }
+.rb-font-arrow { width: 18px; flex-shrink: 0; background: transparent; border: none; border-left: 1px solid #2A2A32; color: #A1A1AA; font-size: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.rb-font-dropdown { position: fixed; width: 240px; max-height: 310px; background: #18181D; border: 1px solid #32323C; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9); z-index: 1650; display: flex; flex-direction: column; overflow: hidden; }
+.rb-font-list-scroll { flex: 1; overflow-y: auto; padding: 5px; display: flex; flex-direction: column; gap: 2px; }
+.rb-font-filters { display: flex; gap: 4px; padding: 6px; background: #131317; border-top: 1px solid #27272E; flex-shrink: 0; }
+.rb-font-filter-btn { flex: 1; height: 22px; border-radius: 5px; background: #1B1B22; border: 1px solid #2A2A34; color: #A1A1AA; font-size: 11px; font-weight: 600; cursor: pointer; }
+.rb-font-filter-btn.active { background: rgba(139, 92, 246, 0.25); border-color: #8B5CF6; color: #FFFFFF; }
+.rb-font-item { height: 32px; min-height: 32px; line-height: 32px; padding: 0 10px; border-radius: 6px; font-size: 13px; color: #E4E4E7; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
+.rb-font-item:hover, .rb-font-item.is-selected { background: #272732; color: #FFFFFF; }
+
+.rb-styles-gallery { display: flex; align-items: center; gap: 3px; width: 100%; overflow-x: auto; padding: 1px 0; }
+.rb-style-tile { width: 58px; height: 56px; padding: 2px 3px; border-radius: 5px; background: #FFFFFF; border: 1.5px solid #2E2E38; color: #111111; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer; flex-shrink: 0; overflow: hidden; }
+.rb-style-tile:hover, .rb-style-tile.is-active { border-color: #8B5CF6; box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35); }
+.rb-style-preview { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; overflow: hidden; }
+.rb-style-tag { width: 100%; text-align: center; font-family: "Segoe UI", sans-serif; font-size: 9.5px; color: #3F3F46; background: #F4F4F5; border-top: 1px solid #E4E4E7; padding: 1px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0 0 3px 3px; }

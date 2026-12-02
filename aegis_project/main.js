@@ -55,13 +55,26 @@ function createWindow() {
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true,
+            spellcheck: true,
             preload: path.join(__dirname, 'preload.js')
         }
     });
 
     mainWindow.setMenu(null);
+    mainWindow.webContents.session.setSpellCheckerLanguages(['ru', 'en-US']);
+    mainWindow.webContents.on('context-menu', (event, params) => {
+        if (!params.misspelledWord) return;
+        const { Menu, MenuItem } = require('electron');
+        const menu = new Menu();
+        params.dictionarySuggestions.forEach(s => {
+            menu.append(new MenuItem({ label: s, click: () => mainWindow.webContents.replaceMisspelling(s) }));
+        });
+        if (params.dictionarySuggestions.length) menu.append(new MenuItem({ type: 'separator' }));
+        menu.append(new MenuItem({ label: 'Добавить в словарь', click: () => mainWindow.webContents.session.addWordToSpellCheckerDictionary(params.misspelledWord) }));
+        menu.popup();
+    });
     mainWindow.loadFile(path.join(__dirname, 'src', 'aegis', 'web', 'index.html'));
-    
+
     mainWindow.on('blur', () => {
         mainWindow.webContents.send('app-blur');
     });
@@ -79,6 +92,20 @@ app.whenReady().then(() => {
 
     startPythonAgent(); 
     createWindow();     
+
+    ipcMain.handle('get-keyboard-layout', () => {
+        return new Promise((resolve) => {
+            if (process.platform !== 'win32') return resolve('ru');
+            const cmd = `Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public class K{[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern uint GetWindowThreadProcessId(IntPtr h,IntPtr p);[DllImport("user32.dll")]public static extern IntPtr GetKeyboardLayout(uint t);}'; ([int][K]::GetKeyboardLayout([K]::GetWindowThreadProcessId([K]::GetForegroundWindow(),[IntPtr]::Zero)) -band 0xFFFF)`;
+            const ps = spawn('powershell', ['-NoProfile', '-Command', cmd], { windowsHide: true });
+            let out = '';
+            ps.stdout.on('data', d => out += d.toString());
+            ps.on('close', () => {
+                const lcid = parseInt(out.trim(), 10);
+                resolve(lcid === 1049 ? 'ru' : (lcid === 1033 ? 'en' : ''));
+            });
+        });
+    });
 
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow();

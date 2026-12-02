@@ -2,53 +2,100 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>A.E.G.I.S. Voice Call</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.E.G.I.S. — Голосовой канал</title>
+    <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/voice.css">
 </head>
 <body>
+    <div class="voice-screen-container" id="voiceScreen">
+        <!-- Верхняя панель статуса и таймера звонка -->
+        <header class="voice-top-hud">
+            <div class="voice-hud-pill">
+                <span class="voice-live-dot" id="voiceLiveDot"></span>
+                <span class="voice-status-indicator" id="voiceStatus">Инициализация канала...</span>
+                <span class="voice-hud-divider">·</span>
+                <span class="voice-call-timer" id="voiceCallTimer">00:00</span>
+            </div>
+        </header>
 
-    <div class="voice-screen-container">
-        
-        <!-- Верхний системный индикатор состояния -->
-        <div class="voice-status-indicator" id="voiceStatus">Активация аудиокарты...</div>
-
-        <!-- Центральный стриминг реплик -->
-        <div class="voice-dialog-stream" id="dialogStream">
-            <div class="voice-bubble agent-speech">Привет! Рада тебя слышать. Как настроение?</div>
+        <!-- Центральное нейро-ядро A.E.G.I.S. (реагирует на голос и состояния ИИ) -->
+        <div class="aegis-orb-stage" id="aegisOrbStage">
+            <div class="aegis-orb-ring ring-outer"></div>
+            <div class="aegis-orb-ring ring-middle"></div>
+            <div class="aegis-orb-core" id="aegisOrbCore">
+                <div class="aegis-orb-bars" id="aegisOrbBars">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
         </div>
 
-        <!-- ЖЕЛЕЗНЫЙ ФИКС: Этот контейнер ДОЛЖЕН оборачивать и док, и панель ввода! -->
-        <div class="voice-interface-wrapper" id="interfaceWrapper">
-            
-            <!-- Панель круглых кнопок управления -->
-            <div class="voice-controls-dock">
-                <!-- Кнопка клавиатуры (ручной ввод) -->
-                <button class="dock-btn btn-secondary" id="switchToManualBtn" title="Открыть ручной ввод">
-                    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 4h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+        <!-- Поток реплик разговора -->
+        <main class="voice-dialog-stream" id="dialogStream"></main>
+
+        <!-- Нижний блок управления: Док-панель (поднимается) + Выезжающий инпут -->
+        <footer class="voice-interface-wrapper" id="interfaceWrapper">
+            <!-- Док с 3 основными кнопками звонка -->
+            <div class="voice-controls-dock" id="voiceControlsDock">
+                <button class="dock-btn btn-secondary" id="switchToManualBtn" title="Открыть текстовый ввод и файлы">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+                        <line x1="6" y1="8" x2="6" y2="8"></line>
+                        <line x1="10" y1="8" x2="10" y2="8"></line>
+                        <line x1="14" y1="8" x2="14" y2="8"></line>
+                        <line x1="18" y1="8" x2="18" y2="8"></line>
+                        <line x1="6" y1="12" x2="6" y2="12"></line>
+                        <line x1="10" y1="12" x2="10" y2="12"></line>
+                        <line x1="14" y1="12" x2="14" y2="12"></line>
+                        <line x1="18" y1="12" x2="18" y2="12"></line>
+                        <line x1="7" y1="16" x2="17" y2="16"></line>
+                    </svg>
                 </button>
 
-                <!-- Кнопка микрофона -->
-                <button class="dock-btn btn-primary mic-muted" id="toggleMicBtn" title="Включить микрофон">
-                    <svg viewBox="0 0 24 24" width="22" height="22" id="micIcon"><path fill="currentColor" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
+                <button class="dock-btn btn-primary mic-active" id="toggleMicBtn" title="Включить / Выключить микрофон">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
                 </button>
 
-                <!-- Кнопка сброса (Трубка) -->
-                <button class="dock-btn btn-danger" id="hangUpBtn" title="Завершить звонок">
-                    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M21.1 15.46l-3.39-1.41c-.42-.17-.9-.07-1.22.25l-1.92 1.92c-2.6-1.41-4.73-3.54-6.14-6.14l1.92-1.92c.32-.32.42-.8.25-1.22L9.19 3.55c-.19-.44-.63-.73-1.12-.73H4.49c-.58 0-1.07.45-1.11 1.03C3.05 8.16 4.7 12.33 7.84 15.48c3.15 3.15 7.32 4.79 11.6 4.46.58-.04 1.03-.53 1.03-1.11v-2.25c0-.49-.29-.93-.73-1.12z"/></svg>
+                <button class="dock-btn btn-danger" id="hangUpBtn" title="Завершить звонок и перейти в чат">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"></path>
+                        <line x1="23" y1="1" x2="1" y2="23"></line>
+                    </svg>
                 </button>
             </div>
 
-            <!-- Скрытая выезжающая текстовая панель ввода -->
-            <div class="voice-manual-input-panel" id="manualInputPanel">
-                <input type="text" id="voicePromptInput" placeholder="Введите текстовый запрос..." autocomplete="off">
-                <button id="voiceSendTextBtn">➔</button>
+            <!-- Выезжающая панель ручного ввода A.E.G.I.S. (без микрофона и кнопки звонка) -->
+            <div class="voice-manual-input-panel" id="voiceManualPanel">
+                <div class="voice-file-previews" id="voiceFilePreviews"></div>
+                <div class="voice-input-main-row">
+                    <button class="voice-attach-btn" id="voiceAttachBtn" title="Прикрепить файлы или архив">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                        </svg>
+                    </button>
+                    <input type="file" id="voiceHiddenFileInput" multiple style="display: none;">
+                    <textarea id="voicePromptInput" rows="1" placeholder="Напишите сообщение или прикрепите файл..."></textarea>
+                    <button class="voice-send-btn" id="voiceSendTextBtn" title="Отправить (Enter)">➔</button>
+                </div>
+                <div class="voice-modes-row">
+                    <button class="voice-mode-pill active" data-mode="aegis"><span class="mode-dot"></span>A.E.G.I.S.</button>
+                    <button class="voice-mode-pill" data-mode="research">Исследование</button>
+                    <button class="voice-mode-pill" data-mode="reasoning">Рассуждение</button>
+                </div>
             </div>
-
-        </div>
-
+        </footer>
     </div>
 
-    <!-- Скрипт подключен строго в самом конце, после загрузки всех HTML элементов -->
+    <!-- Лайтбокс предпросмотра файлов -->
+    <div class="aegis-lightbox" id="aegisLightbox">
+        <img id="lightboxImg" src="" alt="Preview">
+    </div>
+
     <script src="js/voice_engine.js"></script>
 </body>
 </html>

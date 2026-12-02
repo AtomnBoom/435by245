@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.E.G.I.S. — Редактор документа (DOCX)</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="css/editor_layout.css">
+    <link rel="stylesheet" href="css/ribbon_core.css">
+    <link rel="stylesheet" href="css/page_rulers.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-container">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span class="logo-text">A.E.G.I.S.</span>
+        </div>
+        <nav class="sidebar-menu">
+            <a href="../../index.html" class="menu-item" title="Новый чат">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                <span class="menu-label">Новый чат</span>
+            </a>
+            <a href="../../chat.html" class="menu-item" title="Мои чаты">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span class="menu-label">Мои чаты</span>
+            </a>
+            <a href="../../projects.html" class="menu-item active" title="Проекты">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                <span class="menu-label">Проекты</span>
+            </a>
+            <a href="../../coder.html" class="menu-item" title="Кодер">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                <span class="menu-label">Кодер</span>
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="../../settings.html" class="menu-item" title="Настройки">
+                <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                <span class="menu-label">Настройки</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="doc-editor-shell">
+        <header class="doc-topbar">
+            <div class="doc-topbar-left">
+                <a href="../hub/doc_hub.html" class="doc-back-btn">← Документы</a>
+                <span class="doc-format-tag">DOCX</span>
+                <div class="doc-quick-access">
+                    <button class="doc-qa-btn" id="qaUndoBtn" title="Отменить (Ctrl+Z)" disabled>↶</button>
+                    <button class="doc-qa-btn" id="qaRedoBtn" title="Повторить (Ctrl+Y)" disabled>↷</button>
+                </div>
+                <input type="text" id="docTitleInput" class="doc-title-input" value="Новый документ" placeholder="Название документа...">
+                <span class="doc-save-status" id="docSaveStatus">Сохранено</span>
+            </div>
+            <div class="doc-topbar-right">
+                <div class="popover-anchor">
+                    <button class="doc-action-btn btn-versions" id="versionsBtn"><span id="currentVersionLabel">v1.0</span> ▾</button>
+                    <div class="doc-popover-card" id="versionsPopover" style="display: none;">
+                        <div class="popover-card-header">
+                            <span>История версий</span>
+                            <button class="mini-save-ver-btn" id="createSnapshotBtn">+ Снапшот</button>
+                        </div>
+                        <div class="versions-list" id="versionsList"></div>
+                    </div>
+                </div>
+                <button class="doc-action-btn btn-import-docx" id="importDocxBtn">Объединить / Импорт</button>
+                <input type="file" id="hiddenDocImportInput" multiple style="display:none;">
+                <input type="file" id="hiddenImageInsertInput" accept="image/*" style="display:none;">
+                <button class="doc-action-btn btn-export-docx" id="exportDocxBtn">Сохранить</button>
+            </div>
+        </header>
+        <div class="word-ribbon-shell is-pinned" id="wordRibbonShell">
+            <div class="word-ribbon-tabs-bar" id="wordRibbonTabsBar">
+                <div class="word-ribbon-tabs-list" id="wordRibbonTabsList">
+                    <button class="ribbon-tab-btn active" data-ribbon-tab="home">Главная</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="insert">Вставка</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="design">Конструктор</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="layout">Макет</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="references">Ссылки</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="mailings">Рассылки</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="review">Рецензирование</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="view">Вид</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="help">Справка</button>
+                    <button class="ribbon-tab-btn" data-ribbon-tab="aiTools" style="color:#C084FC;">ИИ-Инструменты</button>
+                    <button class="ribbon-tab-btn ribbon-ctx-tab" data-ribbon-tab="tableTools" id="ctxTabTable" style="display:none;">Конструктор таблиц</button>
+                    <button class="ribbon-tab-btn ribbon-ctx-tab" data-ribbon-tab="objectTools" id="ctxTabObject" style="display:none;">Формат объекта</button>
+                    <div class="ribbon-tell-me-box">
+                        <input type="text" id="ribbonTellMeInput" placeholder="Что вы хотите сделать?" autocomplete="off">
+                        <div class="ribbon-tell-me-dropdown" id="ribbonTellMeDropdown" style="display:none;"></div>
+                    </div>
+                </div>
+                <div class="word-ribbon-pin-zone">
+                    <span class="ribbon-pin-hint" id="ribbonPinHint">Закреплено</span>
+                    <button class="ribbon-pin-btn active" id="ribbonPinBtn" title="Закрепить / открепить ленту">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="17" x2="12" y2="22"></line>
+                            <path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="word-ribbon-panels-host" id="wordRibbonPanelsHost"></div>
+            <div class="word-ribbon-hover-buffer" id="wordRibbonHoverBuffer"></div>
+        </div>
+
+        <div class="doc-find-replace-bar" id="docFindReplaceBar" style="display:none;">
+            <span id="docFindModeTitle" style="font-size:11.5px; font-weight:600; color:#C084FC;">Найти:</span>
+            <input type="text" id="docFindInput" placeholder="Поиск в документе...">
+            <button class="rb-btn" id="docFindPrevBtn" title="Предыдущее">▲</button>
+            <button class="rb-btn" id="docFindNextBtn" title="Следующее">▼</button>
+            <span id="docReplaceGroup" style="display:none; align-items:center; gap:8px;">
+                <input type="text" id="docReplaceInput" placeholder="Заменить на...">
+                <button class="rb-btn" id="docReplaceOneBtn">Заменить</button>
+                <button class="find-bar-btn" id="docReplaceAllBtn">Заменить все</button>
+            </span>
+            <span class="find-bar-status" id="docFindStatus"></span>
+            <button class="find-bar-close" id="docFindCloseBtn">×</button>
+        </div>
+
+        <div class="doc-workspace-body">
+            <aside class="word-tool-drawer" id="wordToolDrawer" style="display: none;"></aside>
+            <aside class="doc-outline-pane" id="docOutlinePane">
+                <div class="pane-section-title">Структура документа</div>
+                <div class="doc-outline-list" id="docOutlineList"></div>
+            </aside>
+
+            <div class="doc-center-stage">
+                <div class="word-hruler-row" id="wordHrulerRow">
+                    <button type="button" class="ruler-corner-tab-btn" id="rulerCornerTabBtn" title="Табуляция по левому краю">∟</button>
+                    <div class="word-hruler-center">
+                        <div class="word-ruler-bar" id="aegisWordRuler"></div>
+                    </div>
+                </div>
+                <div class="doc-canvas-split">
+                    <div class="word-vruler-bar" id="aegisVertRuler"></div>
+                    <main class="doc-canvas-viewport" id="docCanvasViewport">
+                        <div class="a4-paper-sheet" id="a4PaperSheet"></div>
+                    </main>
+                </div>
+                <footer class="word-bottom-statusbar" id="wordBottomStatusbar">
+                    <div class="wbs-left">
+                        <button type="button" class="wbs-text-btn" id="wbsPageInfo" title="Перейти к странице...">Страница 1 из 1</button>
+                        <span class="wbs-sep">|</span>
+                        <button type="button" class="wbs-text-btn" id="wbsWordInfo" title="Статистика документа">Слов: 0</button>
+                        <span class="wbs-sep">|</span>
+                        <span id="wbsSpellBadge" title="Язык проверки правописания">Русский</span>
+                    </div>
+                    <div class="wbs-right">
+                        <div class="wbs-modes-group">
+                            <button type="button" class="wbs-mode-btn" data-wbs-cmd="viewReadMode" title="Режим чтения">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/><line x1="5" y1="8" x2="9" y2="8"/><line x1="5" y1="12" x2="9" y2="12"/><line x1="15" y1="8" x2="19" y2="8"/><line x1="15" y1="12" x2="19" y2="12"/></svg>
+                            </button>
+                            <button type="button" class="wbs-mode-btn active" data-wbs-cmd="viewPrintLayout" title="Разметка страницы">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="1"/><line x1="7" y1="7" x2="17" y2="7"/><line x1="7" y1="11" x2="17" y2="11"/><line x1="7" y1="15" x2="17" y2="15"/><line x1="7" y1="18" x2="13" y2="18"/></svg>
+                            </button>
+                            <button type="button" class="wbs-mode-btn" data-wbs-cmd="viewWebLayout" title="Веб-документ">
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7"/><line x1="7" y1="7" x2="16" y2="7"/><line x1="7" y1="11" x2="13" y2="11"/><circle cx="17" cy="17" r="4.5"/><line x1="12.5" y1="17" x2="21.5" y2="17"/></svg>
+                            </button>
+                        </div>
+                        <div class="wbs-zoom-box">
+                            <button type="button" class="wbs-zoom-step" id="wbsZoomMinus" title="Уменьшить">−</button>
+                            <input type="range" id="wbsZoomSlider" min="10" max="500" value="100" step="5">
+                            <button type="button" class="wbs-zoom-step" id="wbsZoomPlus" title="Увеличить">+</button>
+                            <span id="wbsZoomLabel">100%</span>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <aside class="doc-ai-pane" id="docAiPane">
+                <div class="doc-ai-header">
+                    <span class="ai-pulse-dot"></span>
+                    <span>Ассистент документа</span>
+                    <button class="ai-collapse-btn" id="toggleAiPaneBtn" title="Свернуть / развернуть панель ассистента">›</button>
+                </div>
+                <div class="doc-ai-messages" id="docAiMessages"></div>
+                <div class="doc-ai-quick-chips">
+                    <button class="ai-chip-btn" data-prompt="Улучши стиль последнего абзаца">Улучшить текст</button>
+                    <button class="ai-chip-btn" data-prompt="Разбей документ на главы и подпункты">Разбить на главы</button>
+                    <button class="ai-chip-btn" data-prompt="Составь краткое резюме">Резюме</button>
+                </div>
+                <div class="doc-ai-previews" id="docAiFilePreviews"></div>
+                <div class="doc-ai-input-box">
+                    <input type="file" id="docAiFileInput" multiple style="display:none;">
+                    <div class="doc-ai-textarea-wrap">
+                        <button type="button" class="doc-ai-expand-btn" id="docAiExpandBtn" title="Развернуть / свернуть поле ввода">⤢</button>
+                        <textarea id="docAiInput" rows="1" placeholder="Попросите A.E.G.I.S. или прикрепите файл..."></textarea>
+                        <div class="doc-ai-bottom-bar">
+                            <button type="button" class="doc-ai-attach-btn" id="docAiAttachBtn" title="Прикрепить файл">
+                                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                            </button>
+                            <button type="button" class="doc-ai-send-btn" id="docAiSendBtn" title="Отправить (Enter)">➔</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="outline-preview-tooltip" id="outlinePreviewTooltip" style="display: none;"></div>
+    <div class="word-dialog-backdrop" id="wordDialogBackdrop" style="display: none;"></div>
+
+    <script src="../vendor/mammoth.browser.min.js"></script>
+    <script src="../../js/app.js"></script>
+    <script src="engine/commands_core.js"></script>
+    <script src="engine/rulers_engine.js"></script>
+    <script src="engine/doc_core.js"></script>
+    <script src="ribbon/ribbon_shell.js"></script>
+    <script src="ribbon/dialogs.js"></script>
+    <script src="tabs/tab_home.js"></script>
+    <script src="tabs/tab_insert.js"></script>
+    <script src="tabs/tab_design.js"></script>
+    <script src="tabs/tab_layout.js"></script>
+    <script src="tabs/tab_references.js"></script>
+    <script src="tabs/tab_mailings.js"></script>
+    <script src="tabs/tab_review.js"></script>
+    <script src="tabs/tab_view.js"></script>
+    <script src="tabs/tab_help_ai.js"></script>
+    <script src="tabs/tab_context.js"></script>
+</body>
+</html>

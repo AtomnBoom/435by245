@@ -1,0 +1,391 @@
+/* ==========================================================================
+   PROJECTS.CSS — БЛОК №1: РАБОЧАЯ ЗОНА СО СКРОЛЛОМ И АДАПТИВНАЯ СЕТКА
+   ========================================================================== */
+
+.projects-workspace {
+    margin-left: 72px;
+    width: calc(100% - 72px);
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px 32px 64px;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(139, 92, 246, 0.08) 0%, rgba(9, 9, 11, 0) 55%),
+        var(--color-bg-base);
+}
+
+.projects-hero-container {
+    width: 100%;
+    max-width: 1040px;
+    margin: auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.projects-hero-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.projects-hero-title {
+    margin: 0 0 14px 0;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+}
+
+.projects-hero-subtitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-text-cool);
+    line-height: 1.5;
+}
+
+.projects-cards-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 290px));
+    justify-content: center;
+    gap: 20px;
+}
+
+.project-type-card {
+    background: #141417;
+    border: 1px solid #222226;
+    border-radius: 20px;
+    padding: 24px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    user-select: none;
+}
+
+.project-type-card:hover {
+    transform: translateY(-4px);
+    background: #18181C;
+    border-color: var(--card-accent, var(--color-accent));
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 24px var(--card-glow, var(--color-accent-glow));
+}
+
+.project-type-card:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+/* ==========================================================================
+   PROJECTS.CSS — БЛОК №2: ГРАФИЧЕСКИЕ ИЛЛЮСТРАЦИИ КАРТОЧЕК И НЕДАВНИЕ ФАЙЛЫ
+   ========================================================================== */
+
+/* Контейнер под 3D-лист документа с загнутым уголком и плюсом */
+.project-card-artwork {
+    width: 100%;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.project-sheet-graphic {
+    width: 104px;
+    height: 122px;
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-type-card:hover .project-sheet-graphic {
+    transform: scale(1.06);
+}
+
+.project-sheet-graphic svg.sheet-base-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+}
+
+/* Полупрозрачный стеклянный круг с плюсом в центре листа (как на референсе) */
+.project-sheet-plus-circle {
+    position: absolute;
+    left: 50%;
+    top: 54%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.project-type-card:hover .project-sheet-plus-circle {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.project-card-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #A1A1AA;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-card-title {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.3;
+}
+
+.project-card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: #8E8E98;
+    line-height: 1.45;
+}
+
+/* Секция сохранённых проектов снизу */
+.recent-projects-section {
+    width: 100%;
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid #1C1C21;
+}
+
+.recent-projects-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.recent-projects-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #E4E4E7;
+}
+
+.recent-projects-count {
+    font-size: 11px;
+    font-weight: 600;
+    color: #A1A1AA;
+    background: #18181B;
+    border: 1px solid #27272A;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.recent-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.recent-project-item {
+    background: #121215;
+    border: 1px solid #222226;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.recent-project-item:hover {
+    background: #17171B;
+    border-color: #3F3F46;
+}
+
+.recent-project-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.recent-project-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #F4F4F5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recent-project-meta {
+    font-size: 11.5px;
+    color: #71717A;
+    margin-top: 3px;
+}
+/* ==========================================================================
+   PROJECTS.CSS — БЛОК №3: МОДАЛЬНОЕ ОКНО ВЫБОРА И DRAG & DROP ОВЕРЛЕЙ
+   ========================================================================== */
+
+.aegis-project-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aegis-project-modal-box {
+    width: 380px;
+    background: #1C1C20;
+    border: 1px solid #2E2E34;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+    animation: modalPopIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close-x {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #71717A;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+    transition: color 0.15s;
+}
+
+.modal-close-x:hover { color: #FFFFFF; }
+
+.modal-drop-zone {
+    padding: 54px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 1px solid #2A2A30;
+    transition: background 0.18s ease;
+}
+
+.modal-drop-zone.drag-active {
+    background: rgba(139, 92, 246, 0.14);
+}
+
+.modal-drop-hint {
+    margin: 0 0 12px 0;
+    font-size: 13.5px;
+    color: #8E8E98;
+}
+
+.modal-import-trigger {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.modal-import-trigger:hover { background: rgba(255, 255, 255, 0.08); }
+
+.modal-create-footer {
+    background: #141417;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.modal-create-new-btn {
+    background: #F4F4F5;
+    color: #09090B;
+    border: none;
+    border-radius: 999px;
+    padding: 11px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.modal-create-new-btn:hover {
+    background: #FFFFFF;
+    transform: scale(1.03);
+}
+
+/* Полноэкранный оверлей при перетаскивании файла на страницу */
+.global-drag-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 9, 11, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.global-drag-frame {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed #8B5CF6;
+    border-radius: 24px;
+    background: rgba(139, 92, 246, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.global-drag-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+}
+
+.global-drag-sub {
+    font-size: 14px;
+    color: #A1A1AA;
+}
