@@ -79,8 +79,9 @@ function createWindow() {
         mainWindow.webContents.send('app-blur');
     });
 }
-
-app.whenReady().then(() => {
+app.commandLine.appendSwitch('disable-http-cache');
+app.whenReady().then(async () => {
+    await session.defaultSession.clearCache();
     // Автоматически одобряем доступ к микрофону на уровне сессии
     session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
         if (permission === 'audioCapture') {

@@ -168,7 +168,7 @@
 /* Таблицы, листинги кода и сетка вставки */
 .ir-table-editable { width: 100%; border-collapse: collapse; margin: 8px 0; }
 .ir-table-editable th, .ir-table-editable td { border: 1px solid #111111; padding: 3px 6px; vertical-align: top; outline: none; }
-.aegis-empty-line { line-height: 1.0; }
+.aegis-empty-line { line-height: inherit; min-height: 1em; }
 .dark-paper-mode .ir-table-editable th, .dark-paper-mode .ir-table-editable td { border-color: #52525B; }
 
 .aegis-code-listing-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-family: "Consolas", monospace; font-size: 10pt; border: 1px solid #3F3F46; }
@@ -269,4 +269,4 @@
     vertical-align: top;
     word-wrap: break-word;
 }
-.aegis-split-cont td { border: 1px solid #111111 !important; }
+.aegis-split-cont { border-collapse: collapse; }

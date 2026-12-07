@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>A.E.G.I.S. — Редактор документа (DOCX)</title>
     <link rel="stylesheet" href="../../css/main.css">
     <link rel="stylesheet" href="css/editor_layout.css">
@@ -202,22 +205,32 @@
     <div class="outline-preview-tooltip" id="outlinePreviewTooltip" style="display: none;"></div>
     <div class="word-dialog-backdrop" id="wordDialogBackdrop" style="display: none;"></div>
 
-    <script src="../vendor/mammoth.browser.min.js"></script>
-    <script src="../../js/app.js"></script>
-    <script src="engine/commands_core.js"></script>
-    <script src="engine/rulers_engine.js"></script>
-    <script src="engine/doc_core.js"></script>
-    <script src="ribbon/ribbon_shell.js"></script>
-    <script src="ribbon/dialogs.js"></script>
-    <script src="tabs/tab_home.js"></script>
-    <script src="tabs/tab_insert.js"></script>
-    <script src="tabs/tab_design.js"></script>
-    <script src="tabs/tab_layout.js"></script>
-    <script src="tabs/tab_references.js"></script>
-    <script src="tabs/tab_mailings.js"></script>
-    <script src="tabs/tab_review.js"></script>
-    <script src="tabs/tab_view.js"></script>
-    <script src="tabs/tab_help_ai.js"></script>
-    <script src="tabs/tab_context.js"></script>
+    <script>
+        (function () {
+            const bust = '?t=' + Date.now();
+            const scripts = [
+                '../vendor/mammoth.browser.min.js',
+                '../../js/app.js',
+                'engine/commands_core.js',
+                'engine/rulers_engine.js',
+                'engine/doc_core.js',
+                'ribbon/ribbon_shell.js',
+                'ribbon/dialogs.js',
+                'tabs/tab_home.js',
+                'tabs/tab_insert.js',
+                'tabs/tab_design.js',
+                'tabs/tab_layout.js',
+                'tabs/tab_references.js',
+                'tabs/tab_mailings.js',
+                'tabs/tab_review.js',
+                'tabs/tab_view.js',
+                'tabs/tab_help_ai.js',
+                'tabs/tab_context.js'
+            ];
+            scripts.forEach(src => {
+                document.write('<script src="' + src + bust + '"><\/script>');
+            });
+        })();
+    </script>
 </body>
 </html>

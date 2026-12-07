@@ -25,11 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function saveAllProjects(updatedDocs) {
+        const all = JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]');
+        const others = all.filter(p => p.type !== 'document');
         try {
-            const all = JSON.parse(localStorage.getItem(PROJECTS_STORAGE_KEY) || '[]');
-            const others = all.filter(p => p.type !== 'document');
             localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify([...updatedDocs, ...others]));
-        } catch (e) {}
+        } catch (e) {
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(updatedDocs.slice(0, 1)));
+        }
     }
 
     function importFileToEditor(file) {
@@ -56,11 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 versions: []
             };
-            const existing = getDocs();
+            const existing = getDocs().filter(d => d.title !== cleanTitle);
             existing.unshift(newDoc);
             saveAllProjects(existing);
             localStorage.setItem('aegis_active_doc_id', newId);
-            window.location.href = `../editor/doc_editor.html?project_id=${encodeURIComponent(newId)}`;
+            window.location.href = `../editor/doc_editor.html?project_id=${encodeURIComponent(newId)}&fresh=1`;
         };
 
         const ext = file.name.includes('.') ? file.name.split('.').pop().toLowerCase() : '';

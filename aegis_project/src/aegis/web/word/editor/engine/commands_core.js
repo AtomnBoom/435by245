@@ -301,21 +301,23 @@ document.addEventListener('DOMContentLoaded', () => {
             const isOverflowing = (pageEl) => {
                 const blks = getContentBlocks(pageEl);
                 if (!blks.length) return false;
-                const last = blks.at(-1);
                 const pRect = pageEl.getBoundingClientRect();
-                const padB = parseFloat(window.getComputedStyle(pageEl).paddingBottom) || 57;
-                return last.getBoundingClientRect().bottom > (pRect.bottom - padB + 2);
+                const zoom = (window.AEGIS_RIBBON_CMD?.zoomLevel || 100) / 100;
+                const rawPadB = parseFloat(window.getComputedStyle(pageEl).paddingBottom) || 38;
+                const padB = rawPadB * zoom;
+                const limitBottom = pRect.bottom - padB + 2;
+                return blks.some(el => el.getBoundingClientRect().bottom > limitBottom);
             };
 
             const pages = Array.from(paper.querySelectorAll('.a4-page-card'));
             for (let i = 0; i < pages.length; i++) {
                 const pg = pages[i];
                 let guard = 0;
-                while (isOverflowing(pg) && guard++ < 120) {
+                while (isOverflowing(pg) && guard++ < 1500) {
                     const blocks = getContentBlocks(pg);
-                    if (blocks.length <= 1) {
+                    if (blocks.length <= 1 && blocks.at(0)?.tagName !== 'TABLE') {
                         const onlyBlk = blocks.at(0);
-                        if (!onlyBlk || onlyBlk.tagName === 'TABLE' || onlyBlk.textContent.trim().length < 20) break;
+                        if (!onlyBlk || onlyBlk.textContent.trim().length < 20) break;
                         const words = onlyBlk.innerText.split(/(\s+)/);
                         if (words.length <= 3) break;
                         const tail = document.createElement(onlyBlk.tagName.toLowerCase());
@@ -347,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         pages.push(nextPg);
                     }
                     if (lastBlk.tagName === 'TABLE') {
-                        const rows = Array.from(lastBlk.querySelectorAll('tbody > tr'));
+                        const rows = Array.from(lastBlk.querySelectorAll(':scope > tbody > tr'));
                         let nextTbl = nextPg.querySelector(':scope > table.aegis-split-cont');
                         if (!nextTbl) {
                             nextTbl = lastBlk.cloneNode(false);
@@ -363,15 +365,16 @@ document.addEventListener('DOMContentLoaded', () => {
                             nextTbl.querySelector('tbody').prepend(rows.at(-1));
                             continue;
                         }
-                        // Если осталась 1 высокая строка — разрезаем её по абзацам <p> или по словам внутри <td>
+                        // Если осталась 1 высокая строка — разрезаем её по вложенным блокам (включая вложенные таблицы)
                         const singleRow = rows.at(0);
                         const cells = singleRow ? Array.from(singleRow.children) : [];
-                        const maxParas = Math.max(0, ...cells.map(td => td.querySelectorAll('p').length));
+                        const childSelector = ':scope > p, :scope > div, :scope > ul, :scope > ol, :scope > table';
+                        const maxParas = Math.max(0, ...cells.map(td => td.querySelectorAll(childSelector).length));
                         if (maxParas > 1) {
                             const splitRow = singleRow.cloneNode(false);
                             cells.forEach(td => {
                                 const newTd = td.cloneNode(false);
-                                const pList = Array.from(td.querySelectorAll('p'));
+                                const pList = Array.from(td.querySelectorAll(childSelector));
                                 if (pList.length > 1) newTd.appendChild(pList.at(-1));
                                 else newTd.innerHTML = '<br>';
                                 splitRow.appendChild(newTd);
@@ -379,14 +382,39 @@ document.addEventListener('DOMContentLoaded', () => {
                             const existingSplit = nextTbl.querySelector('tbody > tr.aegis-split-row');
                             if (existingSplit) {
                                 Array.from(existingSplit.children).forEach((etd, idx) => {
-                                    const movedP = splitRow.children[idx]?.querySelector('p');
-                                    if (movedP) etd.prepend(movedP);
+                                    const movedEl = splitRow.children[idx]?.firstElementChild;
+                                    if (movedEl && movedEl.tagName !== 'BR') etd.prepend(movedEl);
                                 });
                             } else {
                                 splitRow.classList.add('aegis-split-row');
                                 nextTbl.querySelector('tbody').prepend(splitRow);
                             }
                             continue;
+                        }
+                        const nestedTbl = cells.map(td => td.querySelector(':scope > table')).find(Boolean);
+                        if (nestedTbl) {
+                            const nRows = Array.from(nestedTbl.querySelectorAll(':scope > tbody > tr'));
+                            if (nRows.length > 1) {
+                                let nextNested = nextTbl.querySelector('table.aegis-nested-cont');
+                                if (!nextNested) {
+                                    const splitRow = singleRow.cloneNode(false);
+                                    cells.forEach(td => {
+                                        const newTd = td.cloneNode(false);
+                                        if (td.contains(nestedTbl)) {
+                                            nextNested = nestedTbl.cloneNode(false);
+                                            nextNested.classList.add('aegis-nested-cont');
+                                            const ncg = nestedTbl.querySelector('colgroup');
+                                            if (ncg) nextNested.appendChild(ncg.cloneNode(true));
+                                            nextNested.appendChild(document.createElement('tbody'));
+                                            newTd.appendChild(nextNested);
+                                        }
+                                        splitRow.appendChild(newTd);
+                                    });
+                                    nextTbl.querySelector('tbody').prepend(splitRow);
+                                }
+                                nextNested.querySelector('tbody').prepend(nRows.at(-1));
+                                continue;
+                            }
                         }
                         const tallestTd = cells.reduce((best, td) => (td.innerText.length > (best?.innerText.length || 0) ? td : best), null);
                         if (tallestTd && tallestTd.innerText.trim().length > 40) {
@@ -409,6 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 continue;
                             }
                         }
+                        break;
                     }
 
                     const sel = window.getSelection();
@@ -456,12 +485,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         nextPg = pg.nextElementSibling;
                     }
                 }
-                const allPgs = Array.from(paper.querySelectorAll('.a4-page-card'));
-                while (allPgs.length > 1 && getContentBlocks(allPgs.at(-1)).length === 0) {
-                    allPgs.pop().remove();
-                }
+            }
+            const allPgs = Array.from(paper.querySelectorAll('.a4-page-card'));
+            while (allPgs.length > 1 && getContentBlocks(allPgs.at(-1)).length === 0) {
+                allPgs.pop().remove();
             }
             window.syncAegisRulers?.();
+
         } finally {
             isPaginating = false;
         }

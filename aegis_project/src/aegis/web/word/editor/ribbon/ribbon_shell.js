@@ -506,18 +506,56 @@ window.renderAegisRibbonTab = function(tabKey) {
     window.AEGIS_RIBBON_UI.syncLocks();
 };
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.ribbon-tab-btn').forEach(btn => {
-        btn.onclick = () => window.AEGIS_RIBBON_UI.switchTab(btn.dataset.ribbonTab);
-    });
     const pinBtn = document.getElementById('ribbonPinBtn');
     const shell = document.getElementById('wordRibbonShell');
+    let hoverCloseTimer = null;
+
+    const openUnpinnedRibbon = (tabKey) => {
+        if (!shell || !shell.classList.contains('is-unpinned')) return;
+        clearTimeout(hoverCloseTimer);
+        shell.classList.add('is-hover-open');
+        if (tabKey) window.AEGIS_RIBBON_UI.switchTab(tabKey);
+    };
+
+    const scheduleCloseUnpinnedRibbon = () => {
+        if (!shell || !shell.classList.contains('is-unpinned')) return;
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = setTimeout(() => {
+            if (!document.querySelector('.rb-color-popover, .rb-dropdown-menu, .rb-font-dropdown, .table-grid-popover')) {
+                shell.classList.remove('is-hover-open');
+            }
+        }, 60);
+    };
+
+    document.querySelectorAll('.ribbon-tab-btn').forEach(btn => {
+        btn.onclick = () => {
+            window.AEGIS_RIBBON_UI.switchTab(btn.dataset.ribbonTab);
+            openUnpinnedRibbon();
+        };
+    });
+
     if (pinBtn && shell) {
         pinBtn.onclick = () => {
             const pinned = shell.classList.toggle('is-pinned');
             shell.classList.toggle('is-unpinned', !pinned);
+            shell.classList.remove('is-hover-open');
             pinBtn.classList.toggle('active', pinned);
             document.getElementById('ribbonPinHint').textContent = pinned ? 'Закреплено' : 'Скрыто';
+            setTimeout(() => window.syncAegisRulers?.(), 50);
         };
+        shell.addEventListener('mouseenter', () => openUnpinnedRibbon());
+        shell.addEventListener('mouseleave', (e) => {
+            const rect = shell.getBoundingClientRect();
+            if (e.clientY >= rect.bottom - 2) {
+                scheduleCloseUnpinnedRibbon();
+            }
+        });
+        document.querySelector('.doc-workspace-body')?.addEventListener('mouseenter', () => {
+            scheduleCloseUnpinnedRibbon();
+        });
+        document.getElementById('a4PaperSheet')?.addEventListener('mousedown', () => {
+            if (shell.classList.contains('is-unpinned')) shell.classList.remove('is-hover-open');
+        });
     }
     const tellInp = document.getElementById('ribbonTellMeInput');
     const tellDd = document.getElementById('ribbonTellMeDropdown');

@@ -159,7 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (titleInput) titleInput.value = currentDoc.title || 'Новый документ';
         document.title = `A.E.G.I.S. — ${currentDoc.title || 'Новый документ'}`;
 
-        if (!currentDoc.versions || currentDoc.versions.length === 0) {
+        if (urlParams.get('fresh') === '1' || !currentDoc.versions || currentDoc.versions.length === 0) {
+            currentDoc.versions = [];
             createVersionSnapshot('Начальная версия');
         }
         saveDocumentToStorage(false, true);
@@ -636,11 +637,22 @@ document.addEventListener('DOMContentLoaded', () => {
         e.target.value = '';
     });
 
-    document.getElementById('exportDocxBtn')?.addEventListener('click', () => {
-        const htmlDoc = `<html><head><meta charset="utf-8"></head><body>${paperSheet.innerHTML}</body></html>`;
-        const blob = new Blob([htmlDoc], { type: 'application/msword;charset=utf-8' });
-        const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${currentDoc.title}.doc` });
-        a.click();
+    document.getElementById('exportDocxBtn')?.addEventListener('click', async () => {
+        if (!paperSheet || !window.mammoth?.exportToDocx) return;
+        const btn = document.getElementById('exportDocxBtn');
+        const oldText = btn?.textContent;
+        if (btn) btn.textContent = 'Сборка .docx...';
+        try {
+            const blob = await window.mammoth.exportToDocx(paperSheet);
+            const a = Object.assign(document.createElement('a'), {
+                href: URL.createObjectURL(blob),
+                download: (currentDoc.title || 'Документ').replace(/[\\/:*?"<>|]/g, '_') + '.docx'
+            });
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        } finally {
+            if (btn && oldText) btn.textContent = oldText;
+        }
     });
 
     document.getElementById('versionsBtn')?.addEventListener('click', (e) => {
@@ -719,7 +731,9 @@ document.addEventListener('click', (e) => {
         const root = document.getElementById('a4PaperSheet');
         if (!wEl || !root) return;
         const clean = (root.innerText || root.textContent || '').replace(/[\u200B-\u200D\uFEFF]/g, ' ').trim();
-        const words = clean ? clean.split(/\s+/).filter(Boolean).length : 0;
+        const words = clean
+            ? clean.split(/\s+/).filter(tok => /[a-zA-Zа-яА-ЯёЁ0-9]/.test(tok)).length
+            : 0;
         const nextLabel = 'Слов: ' + words;
         if (nextLabel !== lastWordLabel) {
             lastWordLabel = nextLabel;
